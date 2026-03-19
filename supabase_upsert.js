@@ -2,9 +2,16 @@ import { createClient } from "@supabase/supabase-js";
 import fs from "fs";
 import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
+import "dotenv/config";
 
-const SUPABASE_URL = process.env.SUPABASE_URL
-const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
+
+if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
+  console.error("❌ Missing SUPABASE_URL or SUPABASE_SERVICE_KEY in .env");
+  process.exit(1);
+}
+
 const TABLE_NAME = "projects";
 const UNIQUE_ID_COLUMN = "project_id";
 const CSV_FILE_PATH = "./projects.csv";                 // 🔁 Replace
