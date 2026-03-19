@@ -1,0 +1,125 @@
+project_id,order_confirmation_date,project_manager,invoice_number,invoice_date,sales_person,project_name,project_type,construction_type,property_type,questionnaire_received,delivery_completion_date,project_completion_date,project_status,client_id,invoice_paid_date,first_or_next_project,client_contact_name,pm_type,skip_reason
+#FO15AB930A92,13.11.20,,2020-11-26-5,11/26/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,12/3/2020,Bestand,,dedicated,email_id could not be resolved
+#FO19264CECB4,13.08.20,,2020-09-01-6,9/1/2020,,,Standard,,Residential,ja,,8/25/2020,Projekt vor 2023,10760,9/4/2020,Neu,,dedicated,email_id could not be resolved
+#FO193DDEC384,11.09.20,,2020-11-05-3,11/5/2020,,,Standard,,Residential,ja,,10/19/2020,Projekt vor 2023,10620,11/13/2020,Bestand,,dedicated,email_id could not be resolved
+#FO1CDE8CBF16,28.07.20,,2020-09-17-1,9/17/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10620,10/2/2020,Neu,,dedicated,email_id could not be resolved
+#FO295B0FE0B3,17.10.20,,2020-11-04-3,11/4/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10970,11/24/2020,Bestand,,dedicated,email_id could not be resolved
+#FO2CF0537EB5,14.09.20,,2020-11-05-2,11/5/2020,,,Standard,,Residential,ja,,10/19/2020,Projekt vor 2023,10620,11/13/2020,Bestand,,dedicated,email_id could not be resolved
+#FO3125C1E7767,25.08.20,,2020-09-01-7,9/1/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,9/10/2020,Neu,,dedicated,email_id could not be resolved
+#FO37CD18D941,27.01.21,,2021-03-08-3,3/8/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,11460,3/19/2021,Neu,,dedicated,email_id could not be resolved
+#FO3D23B889D4,27.10.20,,2020-11-26-4,11/26/2020,,,Standard,,Residential,ja,,11/13/2020,Projekt vor 2023,11180,11/30/2020,Neu,,dedicated,email_id could not be resolved
+#FO4125A2D5A26,28.07.20,,2020-09-17-1,9/17/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10620,10/2/2020,Neu,,dedicated,email_id could not be resolved
+#FO412E6BE3AE6,16.11.20,,2020-11-26-5,11/26/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,12/3/2020,Bestand,,dedicated,email_id could not be resolved
+#FO413F624BD57,22.07.20,,2020-09-29-1,9/29/2020,,,Standard,,Residential,ja,,8/17/2020,Projekt vor 2023,10490,11/24/2020,Neu,,dedicated,email_id could not be resolved
+#FO414321047A7,25.08.20,,2020-09-01-7,9/1/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,9/10/2020,Neu,,dedicated,email_id could not be resolved
+#FO414BE4C6D17,06.11.20,,2020-12-22-5,12/22/2020,,,Standard,,Residential,ja,,11/24/2020,Projekt vor 2023,11240,1/27/2021,Neu,,dedicated,email_id could not be resolved
+#FO51085F3F7C4,25.08.20,,2020-10-03-1,10/3/2020,,,Standard,,Residential,ja,,9/11/2020,Projekt vor 2023,10830,11/7/2020,Neu,,dedicated,email_id could not be resolved
+#FO510893AC984,27.08.20,,2020-09-02-2,9/2/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10940,9/9/2020,Neu,,dedicated,email_id could not be resolved
+#FO618079C0CB7,14.09.20,,2020-11-04-3,11/4/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10970,11/24/2020,Neu,,dedicated,email_id could not be resolved
+#FO716172E1F45,01.09.20,,2020-11-26-1,11/26/2020,,,Standard,,Residential,ja,,11/10/2020,Projekt vor 2023,10640,12/3/2020,Neu,,dedicated,email_id could not be resolved
+#FO81AC64010C6,11.12.20,,2021-01-21-2,1/21/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,11370,6/7/2021,Neu,,dedicated,email_id could not be resolved
+#FO81B4A1F6937,28.07.20,,2020-09-17-1,9/17/2020,,,Standard,,Residential,ja,,8/31/2020,Projekt vor 2023,10620,10/2/2020,Neu,,dedicated,email_id could not be resolved
+- Fehlt 44000,18.06.20,,2020-06-22-1,,,,Standard,,Residential,ja,,,Projekt vor 2023,,6/29/2020,Neu,,dedicated,email_id could not be resolved
+10000 Fehlt 44657,06.04.22,Nesrin,n/a,,,,Standard,,Residential,n/a,,,Projekt vor 2023,10000,,Bestand,,dedicated,email_id could not be resolved
+10410 Fehlt 44007,25.06.20,,2020-06-29-1,6/29/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10410,8/5/2020,Neu,,dedicated,email_id could not be resolved
+10450 Fehlt 44019,07.07.20,,2020-09-01-4,9/1/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10450,9/14/2020,Neu,,dedicated,email_id could not be resolved
+10460 Fehlt 44022,10.07.20,,n/a,,,,Standard,,Residential,ja,,,Projekt vor 2023,10460,,Neu,,dedicated,email_id could not be resolved
+10520 Fehlt 44027,15.07.20,,2020-07-28-2,7/28/2020,,,Standard,,Residential,ja,,7/22/2020,Projekt vor 2023,10520,8/3/2020,Neu,,dedicated,email_id could not be resolved
+10620 Fehlt 44068,25.08.20,,2020-09-17-1,9/17/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10620,10/2/2020,Bestand,,dedicated,email_id could not be resolved
+11720-03,30.10.24,Sonia,RE-2024-11-2702,11/27/2024,LB,,Standard,,Residential,ja,11/11/2024,11/26/2024,0,1/0/1900,12/11/2024,Bestand,Herr Denker,dedicated,email_id could not be resolved
+17280-01,15.11.24,Vivien,RE-2024-12-0404,12/4/2024,LB,,Standard,,Residential,ja,11/22/2024,1/7/2025,0,17280,12/6/2024,Neu,Herr Ruchotzke,dedicated,email_id could not be resolved
+17560-01,16.06.25,Viktoria,RE-2025-07-0701,7/7/2025,CH,,Standard,,Residential,ja,6/25/2025,7/8/2025,0,17560,7/10/2025,Neu,Herr Döll,dedicated,email_id could not be resolved
+18330-01,22.08.25,Viktoria,RE-2025-09-0204,9/2/2025,LB,"EFH, Probierlweg",Standard,New,Residential,nein,8/26/2025,10/27/2025,0,18330,12/10/2025,Neu,Frau Büchl,dedicated,email_id could not be resolved
+18330-02,13.01.26,Sonia,RE-2026-02-1301,2/13/2026,LB,"EFH, Probierlweg",Standard,New,Residential,ja,2/5/2026,3/9/2026,0,18330,3/9/2026,Bestand,Frau Büchl,dedicated,email_id could not be resolved
+40040-03,25.09.24,Viktoria,n/a,9/25/2024,LB,,Standard,,Residential,ja,1/14/2025,4/30/2025,Offen,40040,10/2/2024,Bestand,Hannah Resendiz,dedicated,email_id could not be resolved
+40060 Fehlt 45492,19.07.24,Sonia,n/a,,LB,,Standard,,Residential,0,,,Gratis,40060,,Neu,Kristina,dedicated,email_id could not be resolved
+40100-01,09.04.25,Sonia,RE-2025-04-0901,4/9/2025,LB,,Standard,,Residential,nein,5/6/2025,6/30/2025,0,40100,4/22/2025,Neu,Mr Henderson,dedicated,email_id could not be resolved
+40400-03,14.11.24,Viktoria,RE-2024-11-1401,11/14/2024,LB,,Standard,,Residential,ja,12/2/2024,2/28/2025,Abgeschlossen,40040,11/25/2024,Bestand,Hannah Resendiz,dedicated,email_id could not be resolved
+60540 Fehlt 45616,20.11.24,Vivien,n/a,,LB,,Standard,,Residential,nein,,,0,60540,,Neu,Herr Schaufler,dedicated,email_id could not be resolved
+60540-01,20.11.24,Vivien,n/a,,LB,,Standard,,Residential,nein,,,0,60540,,Neu,Herr Schaufler,dedicated,email_id could not be resolved
+ABF1,07.07.22,Nesrin,RE-2022-11-2101,11/21/2022,,,Standard,,Residential,n/a,,11/14/2022,Projekt vor 2023,13250,12/5/2022,Neu,Frau Göppner,dedicated,email_id could not be resolved
+APO1,05.09.23,Ani,RE-2023-10-1602,10/16/2023,LB,,Standard,,Residential,ja,,10/11/2023,Projekt vor 2023,15400,10/17/2023,Neu,Herr Apolczer,dedicated,email_id could not be resolved
+BIG EST1,08.06.21,,n/a,,,,Standard,,Residential,ja,,,Projekt vor 2023,10000,,Neu,,dedicated,email_id could not be resolved
+BRAUN1,24.05.23,Ani,RE-2023-06-0712,6/7/2023,LB,,Standard,,Residential,ja,,6/2/2023,Projekt vor 2023,14750,6/26/2023,Neu,Herr Fritschi,dedicated,email_id could not be resolved
+BRAUN2,05.07.23,Ani,RE-2023-07-2102,7/21/2023,LB,,Standard,,Residential,ja,,7/20/2023,Projekt vor 2023,14750,8/1/2023,Bestand,Herr Fritschi,dedicated,email_id could not be resolved
+CART1,09.08.24,Sonia,RE-2024-08-0903,8/9/2024,CH,,Standard,,Residential,ja,10/28/2024,12/4/2024,0,40070,9/26/2024,Neu,Cathryn,dedicated,email_id could not be resolved
+CM1,14.04.22,Nesrin,RE-2022-05-1503,5/15/2022,,,Standard,,Residential,n/a,,4/25/2022,Projekt vor 2023,12790,5/20/2022,Neu,,dedicated,email_id could not be resolved
+COG,31.10.22,Viktoria,n/a,2/9/2023,,,Standard,,Residential,n/a,,8/26/2022,Projekt vor 2023,12371,2/9/2023,Neu,Herr Bruttel,dedicated,email_id could not be resolved
+COG1,25.05.22,Viktoria,n/a,2/9/2023,,,Standard,,Residential,n/a,,8/26/2022,Projekt vor 2023,12371,2/9/2023,Neu,Herr Bruttel,dedicated,email_id could not be resolved
+COG3,09.08.22,Viktoria,n/a,,,,Standard,,Residential,n/a,,1/23/2023,Projekt vor 2023,12371,,Bestand,Herr Bruttel,dedicated,email_id could not be resolved
+COG4,04.08.22,Viktoria,n/a,,,,Standard,,Residential,n/a,,,Projekt vor 2023,12371,,Bestand,Herr Bruttel,dedicated,email_id could not be resolved
+DUMAX1,13.06.23,Ani,RE-2023-06-2305,6/23/2023,LB,,Standard,,Residential,ja,,6/21/2023,Projekt vor 2023,14830,7/3/2023,Neu,Frau Schmitt,dedicated,email_id could not be resolved
+Darc Mono,27.01.21,,n/a,,,,Standard,,Residential,ja,,2/4/2021,Projekt vor 2023,11450,,Neu,,dedicated,email_id could not be resolved
+Dein Heim 1,20.12.20,,2020-12-22-3,12/22/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,11380,9/20/2021,Neu,,dedicated,email_id could not be resolved
+ECI-TOURS,18.06.25,Viktoria,n/a,,LB,,Standard,,Residential,ja,6/23/2025,6/23/2025,0,10000,,Bestand,n/a,dedicated,email_id could not be resolved
+ECI1,17.05.24,Viktoria,RE-2024-05-1501,5/15/2024,LB,,Standard,,Residential,ja,,9/30/2024,0,40040,11/6/2024,Neu,Hannah Resendiz,dedicated,email_id could not be resolved
+ECI2,20.08.24,Viktoria,RE-2024-08-2001,8/20/2024,LB,,Standard,,Residential,ja,9/18/2024,10/24/2024,0,40040,9/17/2024,Bestand,Hannah Resendiz,dedicated,email_id could not be resolved
+ENVK1,30.08.23,Sonia,RE-2023-09-2511,9/25/2023,CH,,Standard,,Residential,ja,,9/6/2023,Projekt vor 2023,15350,10/4/2023,Neu,"Herr Nowitzki, Herr Mehnert",dedicated,email_id could not be resolved
+ENVOS1,19.03.24,Sonia,n/a,,LB,,Standard,,Residential,ja,,4/30/2024,0,16300,,Neu,Frau Weißkopf,dedicated,email_id could not be resolved
+EST1,10.05.21,,2021-05-27-4,5/27/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,11810,8/3/2021,Neu,,dedicated,email_id could not be resolved
+EVK1,02.11.22,Ani,RE-2022-11-0909,11/9/2022,,,Standard,,Residential,n/a,,11/8/2022,Projekt vor 2023,60090,11/17/2022,Neu,Frau Baumann,dedicated,email_id could not be resolved
+EVK2,21.11.22,Ani,RE-2022-11-2802,11/28/2022,,,Standard,,Residential,n/a,,11/24/2022,Projekt vor 2023,60090,12/8/2022,Bestand,Frau Baumann,dedicated,email_id could not be resolved
+FENO1,29.04.24,Vivien,n/a,12/18/2024,LB,,Standard,,Residential,ja,12/10/2024,12/10/2024,0,60400,12/31/2024,Neu,Frau Meixner,dedicated,email_id could not be resolved
+GZI6 internal,30.03.22,,n/a,,,,Standard,,Residential,n/a,,,Projekt vor 2023,10000,,Bestand,,dedicated,email_id could not be resolved
+GuW 2+3,26.11.20,,2021-01-29-1,1/29/2021,,,Standard,,Residential,ja,,1/26/2021,Projekt vor 2023,10760,4/15/2021,Bestand,,dedicated,email_id could not be resolved
+HOP1,13.02.24,Viktoria,n/a,,LB,,Standard,,Residential,ja,,3/31/2024,0,40020,,Neu,Abby,dedicated,email_id could not be resolved
+HOP2,28.03.24,Viktoria,RE-2024-06-1902,6/19/2024,LB,,Standard,,Residential,ja,,7/5/2024,0,40020,6/10/2024,Bestand,Abigail Hawkins,dedicated,email_id could not be resolved
+HOP3,12.07.24,Viktoria,RE-2024-07-1001,7/10/2024,LB,,Standard,,Residential,ja,,9/17/2024,0,40020,7/30/2024,Bestand,Abigail Hawkins,dedicated,email_id could not be resolved
+HPL1,14.07.22,Nesrin,RE-2022-10-2701,10/27/2022,,,Standard,,Residential,n/a,,10/26/2022,Projekt vor 2023,13290,11/4/2022,Neu,Frau Smolinski,dedicated,email_id could not be resolved
+HPL2,26.08.22,Nesrin,RE-2022-10-0707,10/7/2022,,,Standard,,Residential,n/a,,9/9/2022,Projekt vor 2023,13290,11/4/2022,Bestand,Frau Smolinski,dedicated,email_id could not be resolved
+HPL3,20.10.22,Nesrin,RE-2022-11-0901,11/9/2022,,,Standard,,Residential,n/a,,11/7/2022,Projekt vor 2023,13290,11/25/2022,Bestand,Frau Smolinski,dedicated,email_id could not be resolved
+HPL4,29.11.22,Nesrin,RE-2022-12-2301,12/23/2022,,,Standard,,Residential,n/a,,12/20/2022,Projekt vor 2023,13290,1/20/2023,Bestand,Frau Smolinski,dedicated,email_id could not be resolved
+ILI1,18.01.24,Sonia,RE-2026-01-3001,1/30/2026,LB,,Standard,,Residential,ja,,2/23/2024,0,16020,,Neu,Frau Schellenberg,dedicated,email_id could not be resolved
+IMAL1,01.12.22,Viktoria,RE-2022-12-1305,12/13/2022,,,Standard,,Residential,n/a,,12/12/2022,Projekt vor 2023,60110,12/14/2022,Neu,Herr Mungenast,dedicated,email_id could not be resolved
+INT1,29.09.22,Nesrin,n/a,,,,Standard,,Residential,n/a,,9/23/2022,Projekt vor 2023,10000,,Bestand,-,dedicated,email_id could not be resolved
+ISB1,09.08.21,,2021-10-01-12,10/1/2021,,,Standard,,Residential,ja,,9/1/2021,Projekt vor 2023,12030,10/13/2021,Neu,,dedicated,email_id could not be resolved
+ISB2,19.08.21,,2021-10-01-12,10/1/2021,,,Standard,,Residential,ja,,8/25/2021,Projekt vor 2023,12030,10/13/2021,Bestand,,dedicated,email_id could not be resolved
+ISB3,15.11.21,,RE-2022-01-2001,1/20/2022,,,Standard,,Residential,ja,,11/30/2021,Projekt vor 2023,12030,2/1/2022,Bestand,,dedicated,email_id could not be resolved
+ISB4,03.06.22,Viktoria,RE-2022-06-2901,6/29/2022,,,Standard,,Residential,n/a,,6/20/2022,Projekt vor 2023,12030,7/1/2022,Bestand,Herr Mühlmann,dedicated,email_id could not be resolved
+ISB6,23.04.24,Viktoria,n/a,,LB,,Standard,,Residential,ja,,4/30/2024,0,12030,,Bestand,Herr Mühlmann,dedicated,email_id could not be resolved
+ITY1,28.06.22,Nesrin,RE-2022-08-2602,8/26/2022,,,Standard,,Residential,n/a,,9/1/2022,Projekt vor 2023,13240,8/29/2022,Neu,Herr Gräber,dedicated,email_id could not be resolved
+Immo Ro 1,22.12.20,,2021-01-21-4,1/21/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,11400,1/25/2021,Neu,,dedicated,email_id could not be resolved
+KÖS6,29.07.21,,2021-10-11-2,10/11/2021,,,Standard,,Residential,ja,,8/12/2021,Projekt vor 2023,10640,10/28/2021,Bestand,,dedicated,email_id could not be resolved
+Köse 3,15.12.20,,2021-01-21-3,1/21/2021,,,Standard,,Residential,ja,,1/15/2021,Projekt vor 2023,10640,2/12/2021,Bestand,,dedicated,email_id could not be resolved
+MMSQ1,06.12.22,Viktoria,RE-2023-02-2201,2/22/2023,,,Standard,,Residential,ja,,2/6/2023,Projekt vor 2023,14120,2/24/2023,Neu,Herr Winkler,dedicated,email_id could not be resolved
+MPI1,15.03.24,Viktoria und Vivien,n/a,7/15/2024,LB,,Standard,,Residential,ja,9/16/2024,9/16/2024,0,16280,8/7/2024,Neu,Frau Magel,dedicated,email_id could not be resolved
+MUCH8,07.03.22,,RE-2022-04-0504,4/5/2022,,,Standard,,Residential,n/a,,3/23/2022,Projekt vor 2023,10910,5/15/2022,Bestand,,dedicated,email_id could not be resolved
+Mucha 2,13.11.20,,2020-11-26-5,11/26/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,12/3/2020,Bestand,,dedicated,email_id could not be resolved
+Mucha 3,16.11.20,,2020-11-26-5,11/26/2020,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,12/3/2020,Bestand,,dedicated,email_id could not be resolved
+Mucha 4,19.01.21,,2021-03-08-2,3/8/2021,,,Standard,,Residential,ja,,2/10/2021,Projekt vor 2023,10910,3/10/2021,Bestand,,dedicated,email_id could not be resolved
+Mucha 6,12.04.21,,2021-05-26-6,5/26/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,5/28/2021,Bestand,,dedicated,email_id could not be resolved
+Mucha 7,12.04.21,,2021-05-26-6,5/26/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,10910,5/28/2021,Bestand,,dedicated,email_id could not be resolved
+NIK1,06.04.22,Viktoria,RE-2022-04-2902,4/29/2022,,,Standard,,Residential,n/a,,4/8/2022,Projekt vor 2023,12750,5/3/2022,Neu,,dedicated,email_id could not be resolved
+NIK2,03.05.22,Viktoria,RE-2022-06-0205,6/2/2022,,,Standard,,Residential,n/a,,5/12/2022,Projekt vor 2023,12750,6/24/2022,Bestand,Herr Uglar,dedicated,email_id could not be resolved
+NIk2,03.05.22,Viktoria,RE-2022-06-0205,6/2/2022,,,Standard,,Residential,n/a,,5/12/2022,Projekt vor 2023,12750,6/24/2022,Bestand,Herr Uglar,dedicated,email_id could not be resolved
+PIH1,08.06.22,Nesrin,RE-2022-06-2903,6/29/2022,,,Standard,,Residential,n/a,,6/22/2022,Projekt vor 2023,13100,7/6/2022,Neu,Herr Krammig,dedicated,email_id could not be resolved
+PIH2,09.06.22,Nesrin,RE-2022-06-2903,6/29/2022,,,Standard,,Residential,n/a,,6/22/2022,Projekt vor 2023,13100,7/6/2022,Bestand,Herr Krammig,dedicated,email_id could not be resolved
+PIH3,21.10.22,Nesrin,RE-2022-12-1904,12/19/2022,,,Standard,,Residential,n/a,,12/19/2022,Projekt vor 2023,13100,2/3/2023,Bestand,Herr Krammig,dedicated,email_id could not be resolved
+POS3,23.09.21,,2021-11-23-4,11/23/2021,,,Standard,,Residential,ja,,10/25/2021,Projekt vor 2023,11110,2/7/2022,Bestand,,dedicated,email_id could not be resolved
+RED1,27.04.22,Nesrin,RE-2022-05-1704,5/17/2022,,,Standard,,Residential,n/a,,5/2/2022,Projekt vor 2023,12860,,Neu,Herr Tropper,dedicated,email_id could not be resolved
+RGV1,24.04.24,Sonia,n/a,,LB,,Standard,,Residential,ja,,8/31/2024,0,40030,,Neu,Roy,dedicated,email_id could not be resolved
+RLE1,28.10.22,Ani,RE-2022-11-1503,11/15/2022,,,Standard,,Residential,n/a,,11/14/2022,Projekt vor 2023,60070,11/24/2022,Neu,Herr Lughammer,dedicated,email_id could not be resolved
+RT Gruppe 1,11.12.20,,2021-01-21-2,1/21/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,11370,6/7/2021,Neu,,dedicated,email_id could not be resolved
+SCHLE1,09.01.23,Viktoria,RE-2023-01-3107,1/31/2023,,,Standard,,Residential,ja,,1/24/2023,Projekt vor 2023,14240,2/7/2023,Neu,Herr Schlegel,dedicated,email_id could not be resolved
+SDEV1,18.08.21,,2021-10-11-1,10/11/2021,,,Standard,,Residential,ja,,9/10/2021,Projekt vor 2023,12060,11/23/2021,Neu,,dedicated,email_id could not be resolved
+SND1,09.05.22,Nesrin,RE-2022-06-0208,6/2/2022,,,Standard,,Residential,n/a,,5/12/2022,Projekt vor 2023,12890,6/8/2022,Neu,Frau Tootoonchian,dedicated,email_id could not be resolved
+SND3,16.05.23,Sonia,RE-2023-07-0404,7/4/2023,CH,,Standard,,Residential,ja,,6/30/2023,Projekt vor 2023,12890,1/17/2024,Bestand,Frau Tootoonchian,dedicated,email_id could not be resolved
+SPSÜ1,07.07.23,Ani,RE-2023-09-2515,9/25/2023,LB,,Standard,,Residential,ja,,9/18/2023,Projekt vor 2023,14950,10/4/2023,Neu,Herr Gödelmann,dedicated,email_id could not be resolved
+STAR1,11.03.21,,2021-04-06-3,4/6/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,11560,4/8/2021,Neu,,dedicated,email_id could not be resolved
+STP1,16.06.22,Nesrin,n/a,,,,Standard,,Residential,n/a,,6/27/2022,Projekt vor 2023,10000,,Bestand,intern,dedicated,email_id could not be resolved
+Schuhmachers 2,20.12.20,,2021-04-06-1,4/6/2021,,,Standard,,Residential,ja,,,Projekt vor 2023,10970,4/28/2021,Bestand,,dedicated,email_id could not be resolved
+Steinbacher 1,21.12.20,,2021-02-15-3,2/15/2021,,,Standard,,Residential,ja,,2/2/2021,Projekt vor 2023,11110,3/22/2021,Neu,,dedicated,email_id could not be resolved
+TG1,23.02.23,Ani,RE-2023-03-0203,3/2/2023,LB,,Standard,,Residential,ja,,2/28/2023,Projekt vor 2023,14380,3/3/2023,Neu,Herr Günther,dedicated,email_id could not be resolved
+TRAUM1,12.09.23,Viktoria,RE-2023-09-2519,9/25/2023,LB,,Standard,,Residential,ja,,9/15/2023,Projekt vor 2023,15480,10/5/2023,Neu,Frau Lambrova,dedicated,email_id could not be resolved
+TRAUM2,30.10.23,Viktoria,RE-2023-12-0513,12/5/2023,LB,,Standard,,Residential,ja,,12/1/2023,Projekt vor 2023,15480,,Bestand,Frau Knauth,dedicated,email_id could not be resolved
+USA internal,21.05.24,Viktoria,n/a,,LB,,Standard,,Residential,ja,,5/23/2024,0,10000,,Bestand,n/a,dedicated,email_id could not be resolved
+VDW1,20.04.23,Sonia,RE-2023-05-1710,5/17/2023,LB,,Standard,,Residential,ja,,5/3/2023,Projekt vor 2023,14530,6/1/2023,Neu,Herr Baur,dedicated,email_id could not be resolved
+VIA1,16.10.23,Viktoria,n/a,,LB,,Standard,,Residential,ja,,3/25/2024,Projekt vor 2023,30010,,Bestand,n/a,dedicated,email_id could not be resolved
+VIA2,23.10.23,Viktoria,RE-2025-01-1401,1/14/2025,LB,,Standard,,Residential,ja,11/30/2024,11/30/2024,Projekt vor 2023,10000,5/21/2025,Neu,n/a,dedicated,email_id could not be resolved
+VIDTES,19.09.23,Ani,n/a,,LB,,Standard,,Residential,ja,,,Projekt vor 2023,10000,,Bestand,n/a,dedicated,email_id could not be resolved
+VIEAN1,27.07.23,Ani,n/a,,LB,,Standard,,Residential,ja,,,Projekt vor 2023,10000,,Bestand,n/a,dedicated,email_id could not be resolved
+WDB1,24.10.22,Ani,RE-2022-11-1502,11/15/2022,,,Standard,,Residential,n/a,,11/14/2022,Projekt vor 2023,13820,11/18/2022,Neu,Herr de Buhr,dedicated,email_id could not be resolved
+WILL1,12.03.21,,2021-03-30-4,3/30/2021,,,Standard,,Residential,ja,,3/25/2021,Projekt vor 2023,10480,4/1/2021,Neu,,dedicated,email_id could not be resolved
+WILL5,07.06.21,,2021-07-02-9,7/2/2021,,,Standard,,Residential,ja,,6/22/2021,Projekt vor 2023,10480,7/8/2021,Bestand,,dedicated,email_id could not be resolved
+WILL6,27.08.21,,2021-10-08-2,10/8/2021,,,Standard,,Residential,ja,,9/2/2021,Projekt vor 2023,10480,11/26/2021,Bestand,,dedicated,email_id could not be resolved
+WRI1,19.08.24,Sonia,RE-2024-09-0206,9/2/2024,LB,,Standard,,Residential,ja,8/28/2024,9/11/2024,0,17050,9/4/2024,Neu,Frau Winter,dedicated,email_id could not be resolved

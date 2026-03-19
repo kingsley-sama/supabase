@@ -1,0 +1,4078 @@
+{
+  "name": "postgres",
+  "tables": [
+    {
+      "name": "public.blacklists",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "blocked",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "blocked_type",
+          "type": "blocked_type",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "blacklist_pkey",
+          "def": "CREATE UNIQUE INDEX blacklist_pkey ON public.blacklists USING btree (blocked)",
+          "table": "public.blacklists",
+          "columns": [
+            "blocked"
+          ]
+        },
+        {
+          "name": "blacklist_blocked_key",
+          "def": "CREATE UNIQUE INDEX blacklist_blocked_key ON public.blacklists USING btree (blocked)",
+          "table": "public.blacklists",
+          "columns": [
+            "blocked"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "blacklist_blocked_check",
+          "type": "CHECK",
+          "def": "CHECK (((TRIM(BOTH ' '::text FROM blocked) = blocked) AND (blocked = lower(blocked))))",
+          "table": "public.blacklists",
+          "referenced_table": "",
+          "columns": [
+            "blocked"
+          ]
+        },
+        {
+          "name": "t00_validate_blacklists",
+          "type": "TRIGGER",
+          "def": "CREATE CONSTRAINT TRIGGER t00_validate_blacklists AFTER INSERT OR UPDATE OF blocked ON public.blacklists DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION validate_blacklists()",
+          "table": "public.blacklists",
+          "referenced_table": ""
+        },
+        {
+          "name": "blacklist_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (blocked)",
+          "table": "public.blacklists",
+          "referenced_table": "",
+          "columns": [
+            "blocked"
+          ]
+        },
+        {
+          "name": "blacklist_blocked_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (blocked)",
+          "table": "public.blacklists",
+          "referenced_table": "",
+          "columns": [
+            "blocked"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "t00_validate_blacklists",
+          "def": "CREATE CONSTRAINT TRIGGER t00_validate_blacklists AFTER INSERT OR UPDATE OF blocked ON public.blacklists DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION validate_blacklists()"
+        },
+        {
+          "name": "trg_classify_blocked_emails_and_domains",
+          "def": "CREATE TRIGGER trg_classify_blocked_emails_and_domains BEFORE INSERT OR UPDATE ON public.blacklists FOR EACH ROW EXECUTE FUNCTION classify_blocked_emails_and_domains()"
+        }
+      ]
+    },
+    {
+      "name": "public.companies",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "company_name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "company_status",
+          "type": "company_and_email_status",
+          "nullable": false
+        },
+        {
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "company_primary_domain",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "(now() AT TIME ZONE 'utc'::text)"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "first_project_collaboration_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "last_project_collaboration_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "construction_type",
+          "type": "company_construction_type",
+          "nullable": false
+        },
+        {
+          "name": "property_type",
+          "type": "company_property_type",
+          "nullable": false
+        },
+        {
+          "name": "source",
+          "type": "source",
+          "nullable": false
+        },
+        {
+          "name": "source_details",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "primary_company_type",
+          "type": "primary_company_type",
+          "nullable": false
+        },
+        {
+          "name": "construction_company",
+          "type": "yes_no_values",
+          "nullable": false
+        },
+        {
+          "name": "real_estate_broker",
+          "type": "yes_no_values",
+          "nullable": false
+        },
+        {
+          "name": "property_manager",
+          "type": "yes_no_values",
+          "nullable": false
+        },
+        {
+          "name": "other_company_types",
+          "type": "text",
+          "nullable": false,
+          "default": "'No'::text"
+        },
+        {
+          "name": "sum_of_revenue",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "name": "client_rating",
+          "type": "client_rating",
+          "nullable": true
+        },
+        {
+          "name": "potential",
+          "type": "potential",
+          "nullable": true
+        },
+        {
+          "name": "revenue",
+          "type": "revenue",
+          "nullable": true
+        },
+        {
+          "name": "loyality",
+          "type": "loyality",
+          "nullable": true
+        },
+        {
+          "name": "stability",
+          "type": "stability",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "companies_client_id_key",
+          "def": "CREATE UNIQUE INDEX companies_client_id_key ON public.companies USING btree (client_id)",
+          "table": "public.companies",
+          "columns": [
+            "client_id"
+          ]
+        },
+        {
+          "name": "companies_company_id_key",
+          "def": "CREATE UNIQUE INDEX companies_company_id_key ON public.companies USING btree (company_id)",
+          "table": "public.companies",
+          "columns": [
+            "company_id"
+          ]
+        },
+        {
+          "name": "companies_company_name_key",
+          "def": "CREATE UNIQUE INDEX companies_company_name_key ON public.companies USING btree (company_name)",
+          "table": "public.companies",
+          "columns": [
+            "company_name"
+          ]
+        },
+        {
+          "name": "companies_pkey",
+          "def": "CREATE UNIQUE INDEX companies_pkey ON public.companies USING btree (company_id)",
+          "table": "public.companies",
+          "columns": [
+            "company_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "companies_client_id_check",
+          "type": "CHECK",
+          "def": "CHECK (((client_id \u003e= 10000) AND (client_id \u003c= 99999)))",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "client_id"
+          ]
+        },
+        {
+          "name": "companies_company_domain_check",
+          "type": "CHECK",
+          "def": "CHECK (((TRIM(BOTH ' '::text FROM company_primary_domain) = company_primary_domain) AND (company_primary_domain = lower(company_primary_domain))))",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "company_primary_domain"
+          ]
+        },
+        {
+          "name": "companies_company_name_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM company_name) = company_name))",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "company_name"
+          ]
+        },
+        {
+          "name": "companies_other_company_types_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH ' '::text FROM other_company_types) = other_company_types))",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "other_company_types"
+          ]
+        },
+        {
+          "name": "companies_source_details_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH ' '::text FROM source_details) = source_details))",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "source_details"
+          ]
+        },
+        {
+          "name": "companies_client_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (client_id)",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "client_id"
+          ]
+        },
+        {
+          "name": "companies_company_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (company_id)",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "company_id"
+          ]
+        },
+        {
+          "name": "companies_company_name_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (company_name)",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "company_name"
+          ]
+        },
+        {
+          "name": "companies_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (company_id)",
+          "table": "public.companies",
+          "referenced_table": "",
+          "columns": [
+            "company_id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "t00_validate_company_primary_domain",
+          "def": "CREATE TRIGGER t00_validate_company_primary_domain BEFORE INSERT OR UPDATE OF company_primary_domain ON public.companies FOR EACH ROW EXECUTE FUNCTION validate_company_primary_domain()"
+        },
+        {
+          "name": "t10_company_status_changed",
+          "def": "CREATE TRIGGER t10_company_status_changed BEFORE INSERT OR UPDATE OF company_status ON public.companies FOR EACH ROW EXECUTE FUNCTION trg_company_status_changed()"
+        },
+        {
+          "name": "trg_companies_0_set_revenue",
+          "def": "CREATE TRIGGER trg_companies_0_set_revenue BEFORE INSERT OR UPDATE OF sum_of_revenue, first_project_collaboration_date, last_project_collaboration_date ON public.companies FOR EACH ROW EXECUTE FUNCTION trg_companies_set_revenue_fn()"
+        },
+        {
+          "name": "trg_companies_update_loyality",
+          "def": "CREATE TRIGGER trg_companies_update_loyality AFTER INSERT OR UPDATE OF first_project_collaboration_date ON public.companies FOR EACH ROW EXECUTE FUNCTION trg_companies_update_loyality_fn()"
+        },
+        {
+          "name": "trg_set_primary_company_type",
+          "def": "CREATE TRIGGER trg_set_primary_company_type BEFORE INSERT OR UPDATE OF construction_company, other_company_types, real_estate_broker, primary_company_type ON public.companies FOR EACH ROW EXECUTE FUNCTION set_primary_company_type()"
+        }
+      ]
+    },
+    {
+      "name": "public.person_emails",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "person_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "contacts_persons_pkey",
+          "def": "CREATE UNIQUE INDEX contacts_persons_pkey ON public.person_emails USING btree (email_id, person_id)",
+          "table": "public.person_emails",
+          "columns": [
+            "contact_id",
+            "person_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "person_emails_email_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)",
+          "table": "public.person_emails",
+          "referenced_table": "emails",
+          "columns": [
+            "email_id"
+          ],
+          "referenced_columns": [
+            "email_id"
+          ]
+        },
+        {
+          "name": "contacts_persons_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (email_id, person_id)",
+          "table": "public.person_emails",
+          "referenced_table": "",
+          "columns": [
+            "email_id",
+            "person_id"
+          ]
+        },
+        {
+          "name": "person_emails_person_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (person_id) REFERENCES persons(person_id)",
+          "table": "public.person_emails",
+          "referenced_table": "persons",
+          "columns": [
+            "person_id"
+          ],
+          "referenced_columns": [
+            "person_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.emails",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "company_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "company_email",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "country",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "(now() AT TIME ZONE 'utc'::text)"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "email_status",
+          "type": "company_and_email_status",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "contacts_contact_id_key",
+          "def": "CREATE UNIQUE INDEX contacts_contact_id_key ON public.emails USING btree (email_id)",
+          "table": "public.emails",
+          "columns": [
+            "contact_id"
+          ]
+        },
+        {
+          "name": "contacts_email_key",
+          "def": "CREATE UNIQUE INDEX contacts_email_key ON public.emails USING btree (company_email)",
+          "table": "public.emails",
+          "columns": [
+            "company_email"
+          ]
+        },
+        {
+          "name": "contacts_pkey",
+          "def": "CREATE UNIQUE INDEX contacts_pkey ON public.emails USING btree (email_id)",
+          "table": "public.emails",
+          "columns": [
+            "contact_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "contacts_company_email_check",
+          "type": "CHECK",
+          "def": "CHECK (((TRIM(BOTH ' '::text FROM company_email) = company_email) AND (company_email = lower(company_email))))",
+          "table": "public.emails",
+          "referenced_table": "",
+          "columns": [
+            "company_email"
+          ]
+        },
+        {
+          "name": "emails_company_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (company_id) REFERENCES companies(company_id)",
+          "table": "public.emails",
+          "referenced_table": "companies",
+          "columns": [
+            "company_id"
+          ],
+          "referenced_columns": [
+            "company_id"
+          ]
+        },
+        {
+          "name": "contacts_contact_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (email_id)",
+          "table": "public.emails",
+          "referenced_table": "",
+          "columns": [
+            "email_id"
+          ]
+        },
+        {
+          "name": "contacts_email_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (company_email)",
+          "table": "public.emails",
+          "referenced_table": "",
+          "columns": [
+            "company_email"
+          ]
+        },
+        {
+          "name": "contacts_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (email_id)",
+          "table": "public.emails",
+          "referenced_table": "",
+          "columns": [
+            "email_id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "t00_validate_company_email",
+          "def": "CREATE TRIGGER t00_validate_company_email BEFORE INSERT OR UPDATE OF company_email ON public.emails FOR EACH ROW EXECUTE FUNCTION validate_company_email()"
+        },
+        {
+          "name": "t10_email_status_changed",
+          "def": "CREATE TRIGGER t10_email_status_changed BEFORE INSERT OR UPDATE OF email_status ON public.emails FOR EACH ROW EXECUTE FUNCTION trg_email_status_changed()"
+        }
+      ]
+    },
+    {
+      "name": "public.persons",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "person_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "person_addressing",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "person_role",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "person_mobile_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "person_landline_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "(now() AT TIME ZONE 'utc'::text)"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "persons_person_id_key",
+          "def": "CREATE UNIQUE INDEX persons_person_id_key ON public.persons USING btree (person_id)",
+          "table": "public.persons",
+          "columns": [
+            "person_id"
+          ]
+        },
+        {
+          "name": "persons_person_mobile_number_key",
+          "def": "CREATE UNIQUE INDEX persons_person_mobile_number_key ON public.persons USING btree (person_mobile_number)",
+          "table": "public.persons",
+          "columns": [
+            "person_mobile_number"
+          ]
+        },
+        {
+          "name": "persons_pkey",
+          "def": "CREATE UNIQUE INDEX persons_pkey ON public.persons USING btree (person_id)",
+          "table": "public.persons",
+          "columns": [
+            "person_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "persons_person_addressing_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM person_addressing) = person_addressing))",
+          "table": "public.persons",
+          "referenced_table": "",
+          "columns": [
+            "person_addressing"
+          ]
+        },
+        {
+          "name": "persons_person_landline_number_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM person_landline_number) = person_landline_number))",
+          "table": "public.persons",
+          "referenced_table": "",
+          "columns": [
+            "person_landline_number"
+          ]
+        },
+        {
+          "name": "persons_person_mobile_number_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM person_mobile_number) = person_mobile_number))",
+          "table": "public.persons",
+          "referenced_table": "",
+          "columns": [
+            "person_mobile_number"
+          ]
+        },
+        {
+          "name": "persons_person_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (person_id)",
+          "table": "public.persons",
+          "referenced_table": "",
+          "columns": [
+            "person_id"
+          ]
+        },
+        {
+          "name": "persons_person_mobile_number_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (person_mobile_number)",
+          "table": "public.persons",
+          "referenced_table": "",
+          "columns": [
+            "person_mobile_number"
+          ]
+        },
+        {
+          "name": "persons_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (person_id)",
+          "table": "public.persons",
+          "referenced_table": "",
+          "columns": [
+            "person_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.shared_domains",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "domain",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "shared_domains_pkey",
+          "def": "CREATE UNIQUE INDEX shared_domains_pkey ON public.shared_domains USING btree (domain)",
+          "table": "public.shared_domains",
+          "columns": [
+            "domin"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "shared_domains_domain_check",
+          "type": "CHECK",
+          "def": "CHECK (((TRIM(BOTH ' '::text FROM domain) = domain) AND (domain = lower(domain))))",
+          "table": "public.shared_domains",
+          "referenced_table": "",
+          "columns": [
+            "domain"
+          ]
+        },
+        {
+          "name": "shared_domains_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (domain)",
+          "table": "public.shared_domains",
+          "referenced_table": "",
+          "columns": [
+            "domain"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.christmas_campaigns",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "christmas_2025_email",
+          "type": "json",
+          "nullable": true
+        },
+        {
+          "name": "christmas_2025_email_send_status",
+          "type": "yes_no_values",
+          "nullable": false,
+          "default": "'No'::yes_no_values"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updates_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "christmas_campaigns_pkey",
+          "def": "CREATE UNIQUE INDEX christmas_campaigns_pkey ON public.christmas_campaigns USING btree (email_id)",
+          "table": "public.christmas_campaigns",
+          "columns": [
+            "company_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "christmas_campaigns_email_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)",
+          "table": "public.christmas_campaigns",
+          "referenced_table": "emails",
+          "columns": [
+            "email_id"
+          ],
+          "referenced_columns": [
+            "email_id"
+          ]
+        },
+        {
+          "name": "christmas_campaigns_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (email_id)",
+          "table": "public.christmas_campaigns",
+          "referenced_table": "",
+          "columns": [
+            "email_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.first_project_collaboration_campaigns",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "campaign_2025_email_json",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "campaign_2025_email_generation_status",
+          "type": "yes_no_values",
+          "nullable": false,
+          "default": "'No'::yes_no_values"
+        },
+        {
+          "name": "campaign_2025_email_send_status",
+          "type": "yes_no_values",
+          "nullable": false,
+          "default": "'No'::yes_no_values"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "first_project_collaboration_campaigns_pkey",
+          "def": "CREATE UNIQUE INDEX first_project_collaboration_campaigns_pkey ON public.first_project_collaboration_campaigns USING btree (email_id)",
+          "table": "public.first_project_collaboration_campaigns",
+          "columns": [
+            "email_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "first_project_collaboration_campaigns_email_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)",
+          "table": "public.first_project_collaboration_campaigns",
+          "referenced_table": "emails",
+          "columns": [
+            "email_id"
+          ],
+          "referenced_columns": [
+            "email_id"
+          ]
+        },
+        {
+          "name": "first_project_collaboration_campaigns_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (email_id)",
+          "table": "public.first_project_collaboration_campaigns",
+          "referenced_table": "",
+          "columns": [
+            "email_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.scraped_data",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "nextval('scraped_data_id_seq'::regclass)"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "nullable": true,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "scraping_timestamp",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "number_of_images",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "screenshot_metadata",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "screenshots_paths",
+          "type": "text[]",
+          "nullable": true
+        },
+        {
+          "name": "duration_seconds",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "name": "success",
+          "type": "boolean",
+          "nullable": true,
+          "default": "true"
+        },
+        {
+          "name": "options",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "scraped_data_pkey",
+          "def": "CREATE UNIQUE INDEX scraped_data_pkey ON public.scraped_data USING btree (id)",
+          "table": "public.scraped_data",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "idx_scraped_data_session_id",
+          "def": "CREATE INDEX idx_scraped_data_session_id ON public.scraped_data USING btree (session_id)",
+          "table": "public.scraped_data",
+          "columns": [
+            "session_id"
+          ]
+        },
+        {
+          "name": "idx_scraped_data_timestamp",
+          "def": "CREATE INDEX idx_scraped_data_timestamp ON public.scraped_data USING btree (scraping_timestamp)",
+          "table": "public.scraped_data",
+          "columns": [
+            "scraping_timestamp"
+          ]
+        },
+        {
+          "name": "idx_scraped_data_url",
+          "def": "CREATE INDEX idx_scraped_data_url ON public.scraped_data USING btree (url)",
+          "table": "public.scraped_data",
+          "columns": [
+            "url"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "scraped_data_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.scraped_data",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "update_scraped_data_updated_at",
+          "def": "CREATE TRIGGER update_scraped_data_updated_at BEFORE UPDATE ON public.scraped_data FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()"
+        }
+      ]
+    },
+    {
+      "name": "public.scraping_error_logs",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "nextval('scraping_error_logs_id_seq'::regclass)"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "error_message",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "number_of_images",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "error_details",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "options",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "failed_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "retry_count",
+          "type": "integer",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "last_retry_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": true,
+          "default": "'failed'::text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "scraping_error_logs_pkey",
+          "def": "CREATE UNIQUE INDEX scraping_error_logs_pkey ON public.scraping_error_logs USING btree (id)",
+          "table": "public.scraping_error_logs",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "idx_scraping_error_logs_url",
+          "def": "CREATE INDEX idx_scraping_error_logs_url ON public.scraping_error_logs USING btree (url)",
+          "table": "public.scraping_error_logs",
+          "columns": [
+            "url"
+          ]
+        },
+        {
+          "name": "idx_scraping_error_logs_status",
+          "def": "CREATE INDEX idx_scraping_error_logs_status ON public.scraping_error_logs USING btree (status)",
+          "table": "public.scraping_error_logs",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_scraping_error_logs_failed_at",
+          "def": "CREATE INDEX idx_scraping_error_logs_failed_at ON public.scraping_error_logs USING btree (failed_at)",
+          "table": "public.scraping_error_logs",
+          "columns": [
+            "failed_at"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "scraping_error_logs_status_check",
+          "type": "CHECK",
+          "def": "CHECK ((status = ANY (ARRAY['failed'::text, 'retrying'::text, 'resolved'::text])))",
+          "table": "public.scraping_error_logs",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "scraping_error_logs_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.scraping_error_logs",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "update_scraping_error_logs_updated_at",
+          "def": "CREATE TRIGGER update_scraping_error_logs_updated_at BEFORE UPDATE ON public.scraping_error_logs FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()"
+        }
+      ]
+    },
+    {
+      "name": "public.markup_projects",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "scraped_data_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "project_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "markup_url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "total_threads",
+          "type": "integer",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "total_screenshots",
+          "type": "integer",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "extraction_timestamp",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "markup_projects_pkey",
+          "def": "CREATE UNIQUE INDEX markup_projects_pkey ON public.markup_projects USING btree (id)",
+          "table": "public.markup_projects",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "idx_markup_projects_scraped_data",
+          "def": "CREATE INDEX idx_markup_projects_scraped_data ON public.markup_projects USING btree (scraped_data_id)",
+          "table": "public.markup_projects",
+          "columns": [
+            "scraped_data_id"
+          ]
+        },
+        {
+          "name": "idx_markup_projects_name",
+          "def": "CREATE INDEX idx_markup_projects_name ON public.markup_projects USING btree (project_name)",
+          "table": "public.markup_projects",
+          "columns": [
+            "project_name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "markup_projects_scraped_data_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (scraped_data_id) REFERENCES scraped_data(id) ON DELETE CASCADE",
+          "table": "public.markup_projects",
+          "referenced_table": "scraped_data",
+          "columns": [
+            "scraped_data_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "markup_projects_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.markup_projects",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "update_markup_projects_updated_at",
+          "def": "CREATE TRIGGER update_markup_projects_updated_at BEFORE UPDATE ON public.markup_projects FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()"
+        }
+      ]
+    },
+    {
+      "name": "public.markup_threads",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "project_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "thread_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "image_index",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "image_path",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "image_filename",
+          "type": "varchar(255)",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "has_attachments",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false",
+          "comment": "Indicates if any comment in this thread has attachments"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "markup_threads_pkey",
+          "def": "CREATE UNIQUE INDEX markup_threads_pkey ON public.markup_threads USING btree (id)",
+          "table": "public.markup_threads",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "idx_markup_threads_project_id",
+          "def": "CREATE INDEX idx_markup_threads_project_id ON public.markup_threads USING btree (project_id)",
+          "table": "public.markup_threads",
+          "columns": [
+            "project_id"
+          ]
+        },
+        {
+          "name": "idx_markup_threads_has_attachments",
+          "def": "CREATE INDEX idx_markup_threads_has_attachments ON public.markup_threads USING btree (has_attachments) WHERE (has_attachments = true)",
+          "table": "public.markup_threads",
+          "columns": [
+            "has_attachments"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "markup_threads_project_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (project_id) REFERENCES markup_projects(id) ON DELETE CASCADE",
+          "table": "public.markup_threads",
+          "referenced_table": "markup_projects",
+          "columns": [
+            "project_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "markup_threads_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.markup_threads",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "update_markup_threads_updated_at",
+          "def": "CREATE TRIGGER update_markup_threads_updated_at BEFORE UPDATE ON public.markup_threads FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()"
+        }
+      ]
+    },
+    {
+      "name": "public.markup_comments",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "thread_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "comment_index",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "pin_number",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "user_name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "attachments",
+          "type": "text[]",
+          "nullable": true,
+          "default": "'{}'::text[]",
+          "comment": "Array of attachment URLs associated with this comment"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "markup_comments_pkey",
+          "def": "CREATE UNIQUE INDEX markup_comments_pkey ON public.markup_comments USING btree (id)",
+          "table": "public.markup_comments",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "idx_markup_comments_thread_id",
+          "def": "CREATE INDEX idx_markup_comments_thread_id ON public.markup_comments USING btree (thread_id)",
+          "table": "public.markup_comments",
+          "columns": [
+            "thread_id"
+          ]
+        },
+        {
+          "name": "idx_markup_comments_user",
+          "def": "CREATE INDEX idx_markup_comments_user ON public.markup_comments USING btree (user_name)",
+          "table": "public.markup_comments",
+          "columns": [
+            "user_name"
+          ]
+        },
+        {
+          "name": "idx_markup_comments_attachments",
+          "def": "CREATE INDEX idx_markup_comments_attachments ON public.markup_comments USING gin (attachments) WHERE (array_length(attachments, 1) \u003e 0)",
+          "table": "public.markup_comments",
+          "columns": [
+            "attachments"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "markup_comments_thread_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (thread_id) REFERENCES markup_threads(id) ON DELETE CASCADE",
+          "table": "public.markup_comments",
+          "referenced_table": "markup_threads",
+          "columns": [
+            "thread_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "markup_comments_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.markup_comments",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "trigger_update_thread_has_attachments",
+          "def": "CREATE TRIGGER trigger_update_thread_has_attachments AFTER INSERT OR DELETE OR UPDATE OF attachments ON public.markup_comments FOR EACH ROW EXECUTE FUNCTION update_thread_has_attachments()"
+        },
+        {
+          "name": "update_markup_comments_updated_at",
+          "def": "CREATE TRIGGER update_markup_comments_updated_at BEFORE UPDATE ON public.markup_comments FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()"
+        }
+      ]
+    },
+    {
+      "name": "public.clickup_logs",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v4()"
+        },
+        {
+          "name": "task_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "error_message",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "clickup_logs_pkey",
+          "def": "CREATE UNIQUE INDEX clickup_logs_pkey ON public.clickup_logs USING btree (id)",
+          "table": "public.clickup_logs",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "idx_clickup_logs_task_id",
+          "def": "CREATE INDEX idx_clickup_logs_task_id ON public.clickup_logs USING btree (task_id)",
+          "table": "public.clickup_logs",
+          "columns": [
+            "task_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "clickup_logs_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.clickup_logs",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.client_rating_map",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "letter_combinations",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "number",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "client_rating",
+          "type": "client_rating",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "client_rating_map_number_key",
+          "def": "CREATE UNIQUE INDEX client_rating_map_number_key ON public.client_rating_map USING btree (number)",
+          "table": "public.client_rating_map",
+          "columns": [
+            "number"
+          ]
+        },
+        {
+          "name": "client_rating_map_client_rating_key",
+          "def": "CREATE UNIQUE INDEX client_rating_map_client_rating_key ON public.client_rating_map USING btree (client_rating)",
+          "table": "public.client_rating_map",
+          "columns": [
+            "client_rating"
+          ]
+        },
+        {
+          "name": "client_rating_map_pkey",
+          "def": "CREATE UNIQUE INDEX client_rating_map_pkey ON public.client_rating_map USING btree (letter_combinations)",
+          "table": "public.client_rating_map",
+          "columns": [
+            "letter_combinations"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "client_rating_map_number_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (number)",
+          "table": "public.client_rating_map",
+          "referenced_table": "",
+          "columns": [
+            "number"
+          ]
+        },
+        {
+          "name": "client_rating_map_client_rating_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (client_rating)",
+          "table": "public.client_rating_map",
+          "referenced_table": "",
+          "columns": [
+            "client_rating"
+          ]
+        },
+        {
+          "name": "client_rating_map_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (letter_combinations)",
+          "table": "public.client_rating_map",
+          "referenced_table": "",
+          "columns": [
+            "letter_combinations"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.offers",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "offer_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "date_offer_sent",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "offer_accepted",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "products",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "comments",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "offer_sent_by",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "offer_recipient",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "phone_call",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "offers_pkey",
+          "def": "CREATE UNIQUE INDEX offers_pkey ON public.offers USING btree (offer_id)",
+          "table": "public.offers",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "offers_email_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)",
+          "table": "public.offers",
+          "referenced_table": "emails",
+          "columns": [
+            "email_id"
+          ],
+          "referenced_columns": [
+            "email_id"
+          ]
+        },
+        {
+          "name": "offers_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (offer_id)",
+          "table": "public.offers",
+          "referenced_table": "",
+          "columns": [
+            "offer_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.view_1",
+      "type": "VIEW",
+      "columns": [
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "company_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "company_email",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "country",
+          "type": "country",
+          "nullable": true
+        },
+        {
+          "name": "email_status",
+          "type": "company_and_email_status",
+          "nullable": true
+        },
+        {
+          "name": "email_created_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "email_updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "company_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "company_status",
+          "type": "company_and_email_status",
+          "nullable": true
+        },
+        {
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "company_primary_domain",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "first_project_collaboration_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "last_project_collaboration_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "construction_type",
+          "type": "company_construction_type",
+          "nullable": true
+        },
+        {
+          "name": "property_type",
+          "type": "company_property_type",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "source",
+          "nullable": true
+        },
+        {
+          "name": "source_details",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "primary_company_type",
+          "type": "primary_company_type",
+          "nullable": true
+        },
+        {
+          "name": "construction_company",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "real_estate_broker",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "property_manager",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "other_company_types",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "sum_of_revenue",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "name": "client_rating",
+          "type": "client_rating",
+          "nullable": true
+        },
+        {
+          "name": "potential",
+          "type": "potential",
+          "nullable": true
+        },
+        {
+          "name": "revenue",
+          "type": "revenue",
+          "nullable": true
+        },
+        {
+          "name": "loyality",
+          "type": "loyality",
+          "nullable": true
+        },
+        {
+          "name": "stability",
+          "type": "stability",
+          "nullable": true
+        },
+        {
+          "name": "company_created_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "company_updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "person_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "person_addressing",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "person_role",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "person_mobile_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "person_landline_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "person_created_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "person_updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "person_email_created_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "person_email_updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        }
+      ],
+      "def": "CREATE VIEW view_1 AS (\n SELECT e.email_id,\n    e.company_id,\n    e.company_email,\n    e.country,\n    e.email_status,\n    e.created_at AS email_created_at,\n    e.updated_at AS email_updated_at,\n    c.company_name,\n    c.company_status,\n    c.client_id,\n    c.company_primary_domain,\n    c.first_project_collaboration_date,\n    c.last_project_collaboration_date,\n    c.construction_type,\n    c.property_type,\n    c.source,\n    c.source_details,\n    c.primary_company_type,\n    c.construction_company,\n    c.real_estate_broker,\n    c.property_manager,\n    c.other_company_types,\n    c.sum_of_revenue,\n    c.client_rating,\n    c.potential,\n    c.revenue,\n    c.loyality,\n    c.stability,\n    c.created_at AS company_created_at,\n    c.updated_at AS company_updated_at,\n    p.person_id,\n    p.person_addressing,\n    p.person_role,\n    p.person_mobile_number,\n    p.person_landline_number,\n    p.created_at AS person_created_at,\n    p.updated_at AS person_updated_at,\n    pe.created_at AS person_email_created_at,\n    pe.updated_at AS person_email_updated_at\n   FROM (((emails e\n     FULL JOIN companies c ON ((e.company_id = c.company_id)))\n     FULL JOIN person_emails pe ON ((e.email_id = pe.email_id)))\n     FULL JOIN persons p ON ((pe.person_id = p.person_id)))\n)",
+      "referenced_tables": [
+        "public.emails",
+        "public.companies",
+        "public.person_emails",
+        "public.persons"
+      ]
+    },
+    {
+      "name": "public.product_codes",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "abbreviation",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_codes_pkey",
+          "def": "CREATE UNIQUE INDEX product_codes_pkey ON public.product_codes USING btree (id)",
+          "table": "public.product_codes",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "product_codes_name_key",
+          "def": "CREATE UNIQUE INDEX product_codes_name_key ON public.product_codes USING btree (name)",
+          "table": "public.product_codes",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "product_codes_abbreviation_key",
+          "def": "CREATE UNIQUE INDEX product_codes_abbreviation_key ON public.product_codes USING btree (abbreviation)",
+          "table": "public.product_codes",
+          "columns": [
+            "abbreviation"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "product_codes_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.product_codes",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "product_codes_name_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (name)",
+          "table": "public.product_codes",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "product_codes_abbreviation_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (abbreviation)",
+          "table": "public.product_codes",
+          "referenced_table": "",
+          "columns": [
+            "abbreviation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.proposals",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('proposals_id_seq'::regclass)"
+        },
+        {
+          "name": "client_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "company_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "street_no",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "postal_code",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "offer_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "delivery_time_min",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "delivery_time_max",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "services",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "pricing",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "discount_type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "discount_value",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "nullable": true,
+          "default": "'USD'::text"
+        },
+        {
+          "name": "total_price",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "image_urls",
+          "type": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "document_url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "proposals_pkey",
+          "def": "CREATE UNIQUE INDEX proposals_pkey ON public.proposals USING btree (id)",
+          "table": "public.proposals",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "proposals_offer_number_key",
+          "def": "CREATE UNIQUE INDEX proposals_offer_number_key ON public.proposals USING btree (offer_number)",
+          "table": "public.proposals",
+          "columns": [
+            "offer_number"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "proposals_discount_type_check",
+          "type": "CHECK",
+          "def": "CHECK ((discount_type = ANY (ARRAY['percentage'::text, 'fixed'::text])))",
+          "table": "public.proposals",
+          "referenced_table": "",
+          "columns": [
+            "discount_type"
+          ]
+        },
+        {
+          "name": "proposals_client_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (client_id) REFERENCES companies(client_id) ON DELETE SET NULL",
+          "table": "public.proposals",
+          "referenced_table": "companies",
+          "columns": [
+            "client_id"
+          ],
+          "referenced_columns": [
+            "client_id"
+          ]
+        },
+        {
+          "name": "proposals_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.proposals",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "proposals_offer_number_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (offer_number)",
+          "table": "public.proposals",
+          "referenced_table": "",
+          "columns": [
+            "offer_number"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.orders",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "project_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "net_sum",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "gross_sum",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "db_1",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "profit_margin",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "roi",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "ap_epcs_invoicing",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "comments",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "order_type",
+          "type": "order_type",
+          "nullable": true
+        },
+        {
+          "name": "product_type",
+          "type": "product_type",
+          "nullable": true
+        },
+        {
+          "name": "sale_type",
+          "type": "sale_type",
+          "nullable": true
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "unit_price",
+          "type": "numeric(10,2)",
+          "nullable": true
+        },
+        {
+          "name": "supplier",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "order_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "cost",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "name": "date_information_complete",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "due_delivery_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "delivery_1_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "delivery_2_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "delivery_3_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "delivery_4_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "delay_first_delivery",
+          "type": "integer",
+          "nullable": true,
+          "default": "0"
+        },
+        {
+          "name": "delay_first_revision",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "delay_second_revision",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "PM",
+          "type": "project_manager",
+          "nullable": true
+        },
+        {
+          "name": "person_id",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "name": "company_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "client_rating",
+          "type": "client_rating",
+          "nullable": true
+        },
+        {
+          "name": "questionnaire_received",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "deposit",
+          "type": "yes_no_values",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "orders_pkey",
+          "def": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)",
+          "table": "public.orders",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "orders_ap_epcs_invoicing_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM ap_epcs_invoicing) = ap_epcs_invoicing))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "ap_epcs_invoicing"
+          ]
+        },
+        {
+          "name": "orders_comments_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM comments) = comments))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "comments"
+          ]
+        },
+        {
+          "name": "orders_cost_check",
+          "type": "CHECK",
+          "def": "CHECK ((cost \u003e= (0)::numeric))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "cost"
+          ]
+        },
+        {
+          "name": "orders_delay_first_delivery_check",
+          "type": "CHECK",
+          "def": "CHECK ((delay_first_delivery \u003e= 0))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "delay_first_delivery"
+          ]
+        },
+        {
+          "name": "orders_delay_revision_1_check",
+          "type": "CHECK",
+          "def": "CHECK ((delay_first_revision \u003e= 0))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "delay_first_revision"
+          ]
+        },
+        {
+          "name": "orders_delay_revision_2_check",
+          "type": "CHECK",
+          "def": "CHECK ((delay_second_revision \u003e= 0))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "delay_second_revision"
+          ]
+        },
+        {
+          "name": "orders_gross_sum_check",
+          "type": "CHECK",
+          "def": "CHECK ((gross_sum \u003e= (0)::numeric))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "gross_sum"
+          ]
+        },
+        {
+          "name": "orders_net_sum_check",
+          "type": "CHECK",
+          "def": "CHECK ((net_sum \u003e= (0)::numeric))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "net_sum"
+          ]
+        },
+        {
+          "name": "orders_order_number_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM order_number) = order_number))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "order_number"
+          ]
+        },
+        {
+          "name": "orders_product_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH FROM product) = product))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "product"
+          ]
+        },
+        {
+          "name": "orders_quantity_check",
+          "type": "CHECK",
+          "def": "CHECK ((quantity \u003e= 0))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "quantity"
+          ]
+        },
+        {
+          "name": "orders_supplier_check",
+          "type": "CHECK",
+          "def": "CHECK ((TRIM(BOTH ' '::text FROM supplier) = supplier))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "supplier"
+          ]
+        },
+        {
+          "name": "orders_unit_price_check",
+          "type": "CHECK",
+          "def": "CHECK ((unit_price \u003e= (0)::numeric))",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "unit_price"
+          ]
+        },
+        {
+          "name": "orders_product_name_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (product_name) REFERENCES product_codes(name) ON UPDATE CASCADE ON DELETE RESTRICT",
+          "table": "public.orders",
+          "referenced_table": "product_codes",
+          "columns": [
+            "product_name"
+          ],
+          "referenced_columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "orders_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.orders",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "orders_project_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (project_id) REFERENCES projects(project_id) ON UPDATE CASCADE ON DELETE CASCADE",
+          "table": "public.orders",
+          "referenced_table": "projects",
+          "columns": [
+            "project_id"
+          ],
+          "referenced_columns": [
+            "project_id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "trg_autofill_person_id",
+          "def": "CREATE TRIGGER trg_autofill_person_id BEFORE INSERT OR UPDATE OF project_id ON public.orders FOR EACH ROW EXECUTE FUNCTION autofill_order_fields_from_project()"
+        },
+        {
+          "name": "trg_orders_set_financial_fields",
+          "def": "CREATE TRIGGER trg_orders_set_financial_fields BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_set_financial_fields()"
+        },
+        {
+          "name": "trg_orders_set_order_id",
+          "def": "CREATE TRIGGER trg_orders_set_order_id BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_set_order_id()"
+        },
+        {
+          "name": "trg_orders_set_pm_from_project",
+          "def": "CREATE TRIGGER trg_orders_set_pm_from_project BEFORE INSERT OR UPDATE OF project_id ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_set_pm_from_project()"
+        },
+        {
+          "name": "trg_orders_set_product_from_name",
+          "def": "CREATE TRIGGER trg_orders_set_product_from_name BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_set_product_from_name()"
+        },
+        {
+          "name": "trg_orders_update_company_revenue",
+          "def": "CREATE TRIGGER trg_orders_update_company_revenue AFTER INSERT OR DELETE OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION trg_orders_update_company_revenue()"
+        },
+        {
+          "name": "trg_set_updated_at",
+          "def": "CREATE TRIGGER trg_set_updated_at BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+        }
+      ]
+    },
+    {
+      "name": "public.users",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('users_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "varchar(100)",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "user_role",
+          "nullable": false,
+          "default": "'pm'::user_role"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamp without time zone",
+          "nullable": true
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "nullable": true,
+          "default": "'https://grukocsepesmslwfjnpk.supabase.co/storage/v1/object/public/annot8/avatars/sample_avatar.png'::text"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_pkey",
+          "def": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)",
+          "table": "public.users",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "users_email_unique",
+          "def": "CREATE UNIQUE INDEX users_email_unique ON public.users USING btree (email)",
+          "table": "public.users",
+          "columns": [
+            "email"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "users_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "users_email_unique",
+          "type": "UNIQUE",
+          "def": "UNIQUE (email)",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.teams",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('teams_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "stripe_customer_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "stripe_subscription_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "stripe_product_id",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "plan_name",
+          "type": "varchar(50)",
+          "nullable": true
+        },
+        {
+          "name": "subscription_status",
+          "type": "varchar(20)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "teams_pkey",
+          "def": "CREATE UNIQUE INDEX teams_pkey ON public.teams USING btree (id)",
+          "table": "public.teams",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "teams_stripe_customer_id_key",
+          "def": "CREATE UNIQUE INDEX teams_stripe_customer_id_key ON public.teams USING btree (stripe_customer_id)",
+          "table": "public.teams",
+          "columns": [
+            "stripe_customer_id"
+          ]
+        },
+        {
+          "name": "teams_stripe_subscription_id_key",
+          "def": "CREATE UNIQUE INDEX teams_stripe_subscription_id_key ON public.teams USING btree (stripe_subscription_id)",
+          "table": "public.teams",
+          "columns": [
+            "stripe_subscription_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "teams_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.teams",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "teams_stripe_customer_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (stripe_customer_id)",
+          "table": "public.teams",
+          "referenced_table": "",
+          "columns": [
+            "stripe_customer_id"
+          ]
+        },
+        {
+          "name": "teams_stripe_subscription_id_key",
+          "type": "UNIQUE",
+          "def": "UNIQUE (stripe_subscription_id)",
+          "table": "public.teams",
+          "referenced_table": "",
+          "columns": [
+            "stripe_subscription_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.team_members",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('team_members_id_seq'::regclass)"
+        },
+        {
+          "name": "user_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "team_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "varchar(50)",
+          "nullable": false
+        },
+        {
+          "name": "joined_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "team_members_pkey",
+          "def": "CREATE UNIQUE INDEX team_members_pkey ON public.team_members USING btree (id)",
+          "table": "public.team_members",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "team_members_user_id_users_id_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+          "table": "public.team_members",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "team_members_team_id_teams_id_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (team_id) REFERENCES teams(id)",
+          "table": "public.team_members",
+          "referenced_table": "teams",
+          "columns": [
+            "team_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "team_members_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.team_members",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.projects",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "order_confirmation_date",
+          "type": "date",
+          "nullable": false,
+          "default": "CURRENT_DATE"
+        },
+        {
+          "name": "project_manager",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true,
+          "default": "'RE nicht erstellt'::text"
+        },
+        {
+          "name": "invoice_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "sales_person",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_type",
+          "type": "project_type_values",
+          "nullable": true
+        },
+        {
+          "name": "construction_type",
+          "type": "construction_type_values",
+          "nullable": true
+        },
+        {
+          "name": "property_type",
+          "type": "property_type_values",
+          "nullable": true
+        },
+        {
+          "name": "questionnaire_received",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "delivery_completion_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "project_completion_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "project_status",
+          "type": "project_status_values",
+          "nullable": true
+        },
+        {
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "email_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "person_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "invoice_paid_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "first_or_next_project",
+          "type": "first_next_project",
+          "nullable": true
+        },
+        {
+          "name": "deposit",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "pm_type",
+          "type": "pm_type",
+          "nullable": true
+        },
+        {
+          "name": "client_contact_name",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "Project_pkey",
+          "def": "CREATE UNIQUE INDEX \"Project_pkey\" ON public.projects USING btree (project_id)",
+          "table": "public.projects",
+          "columns": [
+            "project_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "project_email_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)",
+          "table": "public.projects",
+          "referenced_table": "emails",
+          "columns": [
+            "email_id"
+          ],
+          "referenced_columns": [
+            "email_id"
+          ]
+        },
+        {
+          "name": "project_person_id_fkey",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (person_id) REFERENCES persons(person_id)",
+          "table": "public.projects",
+          "referenced_table": "persons",
+          "columns": [
+            "person_id"
+          ],
+          "referenced_columns": [
+            "person_id"
+          ]
+        },
+        {
+          "name": "Project_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (project_id)",
+          "table": "public.projects",
+          "referenced_table": "",
+          "columns": [
+            "project_id"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "name": "trg_projects_check_company_client",
+          "def": "CREATE TRIGGER trg_projects_check_company_client BEFORE INSERT OR UPDATE OF email_id ON public.projects FOR EACH ROW EXECUTE FUNCTION trg_projects_check_company_client()"
+        },
+        {
+          "name": "trg_projects_recompute_company_stability",
+          "def": "CREATE TRIGGER trg_projects_recompute_company_stability AFTER INSERT OR DELETE OR UPDATE OF email_id, order_confirmation_date ON public.projects FOR EACH ROW EXECUTE FUNCTION trg_projects_recompute_company_stability()"
+        },
+        {
+          "name": "trg_projects_set_first_or_next",
+          "def": "CREATE TRIGGER trg_projects_set_first_or_next BEFORE INSERT OR UPDATE OF email_id ON public.projects FOR EACH ROW EXECUTE FUNCTION trg_projects_set_first_or_next_fn()"
+        },
+        {
+          "name": "trg_projects_set_person_from_email",
+          "def": "CREATE TRIGGER trg_projects_set_person_from_email BEFORE INSERT OR UPDATE OF email_id ON public.projects FOR EACH ROW EXECUTE FUNCTION trg_projects_set_person_from_email_fn()"
+        },
+        {
+          "name": "trg_projects_update_company_collab_dates",
+          "def": "CREATE TRIGGER trg_projects_update_company_collab_dates AFTER INSERT OR DELETE OR UPDATE ON public.projects FOR EACH ROW EXECUTE FUNCTION trg_projects_update_company_collab_dates()"
+        },
+        {
+          "name": "trg_projects_update_company_loyality",
+          "def": "CREATE TRIGGER trg_projects_update_company_loyality AFTER INSERT OR DELETE OR UPDATE OF email_id ON public.projects FOR EACH ROW EXECUTE FUNCTION trg_projects_update_company_loyality_fn()"
+        },
+        {
+          "name": "trg_set_updated_at",
+          "def": "CREATE TRIGGER trg_set_updated_at BEFORE UPDATE ON public.projects FOR EACH ROW EXECUTE FUNCTION set_updated_at()"
+        }
+      ]
+    },
+    {
+      "name": "public.staging_projects",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "order_confirmation_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "project_manager",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "invoice_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "sales_person",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "project_type",
+          "type": "project_type_values",
+          "nullable": true
+        },
+        {
+          "name": "construction_type",
+          "type": "construction_type_values",
+          "nullable": true
+        },
+        {
+          "name": "property_type",
+          "type": "property_type_values",
+          "nullable": true
+        },
+        {
+          "name": "questionnaire_received",
+          "type": "yes_no_values",
+          "nullable": true
+        },
+        {
+          "name": "delivery_completion_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "project_completion_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "invoice_paid_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "client_contact_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "pm_type",
+          "type": "pm_type",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "staging_projects_pkey",
+          "def": "CREATE UNIQUE INDEX staging_projects_pkey ON public.staging_projects USING btree (project_id)",
+          "table": "public.staging_projects",
+          "columns": [
+            "project_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "staging_projects_pkey",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (project_id)",
+          "table": "public.staging_projects",
+          "referenced_table": "",
+          "columns": [
+            "project_id"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "table": "public.person_emails",
+      "columns": [
+        "email_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.emails",
+      "parent_columns": [
+        "email_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)"
+    },
+    {
+      "table": "public.person_emails",
+      "columns": [
+        "person_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.persons",
+      "parent_columns": [
+        "person_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (person_id) REFERENCES persons(person_id)"
+    },
+    {
+      "table": "public.emails",
+      "columns": [
+        "company_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.companies",
+      "parent_columns": [
+        "company_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (company_id) REFERENCES companies(company_id)"
+    },
+    {
+      "table": "public.christmas_campaigns",
+      "columns": [
+        "email_id"
+      ],
+      "cardinality": "zero_or_one",
+      "parent_table": "public.emails",
+      "parent_columns": [
+        "email_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)"
+    },
+    {
+      "table": "public.first_project_collaboration_campaigns",
+      "columns": [
+        "email_id"
+      ],
+      "cardinality": "zero_or_one",
+      "parent_table": "public.emails",
+      "parent_columns": [
+        "email_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)"
+    },
+    {
+      "table": "public.markup_projects",
+      "columns": [
+        "scraped_data_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.scraped_data",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (scraped_data_id) REFERENCES scraped_data(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "public.markup_threads",
+      "columns": [
+        "project_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.markup_projects",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (project_id) REFERENCES markup_projects(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "public.markup_comments",
+      "columns": [
+        "thread_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.markup_threads",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (thread_id) REFERENCES markup_threads(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "public.offers",
+      "columns": [
+        "email_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.emails",
+      "parent_columns": [
+        "email_id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)"
+    },
+    {
+      "table": "public.proposals",
+      "columns": [
+        "client_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.companies",
+      "parent_columns": [
+        "client_id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (client_id) REFERENCES companies(client_id) ON DELETE SET NULL"
+    },
+    {
+      "table": "public.orders",
+      "columns": [
+        "product_name"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.product_codes",
+      "parent_columns": [
+        "name"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (product_name) REFERENCES product_codes(name) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "table": "public.orders",
+      "columns": [
+        "project_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.projects",
+      "parent_columns": [
+        "project_id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (project_id) REFERENCES projects(project_id) ON UPDATE CASCADE ON DELETE CASCADE"
+    },
+    {
+      "table": "public.team_members",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.team_members",
+      "columns": [
+        "team_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.teams",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (team_id) REFERENCES teams(id)"
+    },
+    {
+      "table": "public.projects",
+      "columns": [
+        "email_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.emails",
+      "parent_columns": [
+        "email_id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (email_id) REFERENCES emails(email_id)"
+    },
+    {
+      "table": "public.projects",
+      "columns": [
+        "person_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.persons",
+      "parent_columns": [
+        "person_id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (person_id) REFERENCES persons(person_id)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "public.classify_blocked_emails_and_domains",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_company_status_changed",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.validate_company_primary_domain",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_email_status_changed",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.validate_company_email",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.validate_blacklists",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.set_primary_company_type",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.update_updated_at_column",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.update_thread_has_attachments",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.insert_markup_payload",
+      "return_type": "uuid",
+      "arguments": "p_scraped_data_id bigint, p_payload jsonb",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_set_first_or_next_fn",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.orders_set_db1",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_set_person_from_email_fn",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_check_company_client",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.refresh_company_project_collab_dates",
+      "return_type": "void",
+      "arguments": "p_company_id bigint",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_update_company_collab_dates",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.refresh_company_sum_of_revenue",
+      "return_type": "void",
+      "arguments": "p_company_id bigint",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_companies_set_revenue_fn",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_companies_set_loyality_fn",
+      "return_type": "void",
+      "arguments": "p_company_id bigint",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_update_company_loyality_fn",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_companies_set_stability_fn",
+      "return_type": "void",
+      "arguments": "p_company_id bigint",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_update_company_stability_fn",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.recompute_company_stability",
+      "return_type": "void",
+      "arguments": "p_company_id bigint",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_projects_recompute_company_stability",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.recompute_company_loyality",
+      "return_type": "void",
+      "arguments": "p_company_id bigint",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_companies_update_loyality_fn",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.set_updated_at",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.orders_set_product_from_name",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.orders_set_order_id",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.orders_set_financial_fields",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.trg_orders_update_company_revenue",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.orders_set_pm_from_project",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    },
+    {
+      "name": "public.autofill_order_fields_from_project",
+      "return_type": "trigger",
+      "arguments": "",
+      "type": "FUNCTION"
+    }
+  ],
+  "enums": [
+    {
+      "name": "auth.aal_level",
+      "values": [
+        "aal1",
+        "aal2",
+        "aal3"
+      ]
+    },
+    {
+      "name": "auth.code_challenge_method",
+      "values": [
+        "plain",
+        "s256"
+      ]
+    },
+    {
+      "name": "auth.factor_status",
+      "values": [
+        "unverified",
+        "verified"
+      ]
+    },
+    {
+      "name": "auth.factor_type",
+      "values": [
+        "phone",
+        "totp",
+        "webauthn"
+      ]
+    },
+    {
+      "name": "auth.oauth_authorization_status",
+      "values": [
+        "approved",
+        "denied",
+        "expired",
+        "pending"
+      ]
+    },
+    {
+      "name": "auth.oauth_client_type",
+      "values": [
+        "confidential",
+        "public"
+      ]
+    },
+    {
+      "name": "auth.oauth_registration_type",
+      "values": [
+        "dynamic",
+        "manual"
+      ]
+    },
+    {
+      "name": "auth.oauth_response_type",
+      "values": [
+        "code"
+      ]
+    },
+    {
+      "name": "auth.one_time_token_type",
+      "values": [
+        "confirmation_token",
+        "email_change_token_current",
+        "email_change_token_new",
+        "phone_change_token",
+        "reauthentication_token",
+        "recovery_token"
+      ]
+    },
+    {
+      "name": "public.blocked_type",
+      "values": [
+        "Domain",
+        "Email"
+      ]
+    },
+    {
+      "name": "public.client_rating",
+      "values": [
+        "0",
+        "1 - L",
+        "10 - ULS",
+        "11 - PUL",
+        "12 - PUS",
+        "13 - PULS",
+        "14 - PU",
+        "15 - P",
+        "2 - S",
+        "3 - LS",
+        "4 - PL",
+        "5 - PS",
+        "6 - PLS",
+        "7 - UL",
+        "8 - U",
+        "9 - US"
+      ]
+    },
+    {
+      "name": "public.company_and_email_status",
+      "values": [
+        "Blacklisted",
+        "Is Client",
+        "Never Contacted",
+        "Not Interested",
+        "Not Responded",
+        "Partner of Client",
+        "Prospect",
+        "Unknown",
+        "Was Client"
+      ]
+    },
+    {
+      "name": "public.company_construction_type",
+      "values": [
+        "Existing",
+        "New",
+        "New and Existing"
+      ]
+    },
+    {
+      "name": "public.company_property_type",
+      "values": [
+        "Commercial",
+        "Residential",
+        "Residential and Commercial"
+      ]
+    },
+    {
+      "name": "public.construction_type_values",
+      "values": [
+        "Existing",
+        "New"
+      ]
+    },
+    {
+      "name": "public.country",
+      "values": [
+        "Austria",
+        "Belgium",
+        "Germany",
+        "Germany/Italy",
+        "Italy",
+        "Italy (DE)",
+        "Liechtenstein",
+        "Luxembourg (German)",
+        "Netherlands",
+        "Switzerland",
+        "USA",
+        "United Kingdom",
+        "Unknown"
+      ]
+    },
+    {
+      "name": "public.first_next_project",
+      "values": [
+        "First",
+        "Next"
+      ]
+    },
+    {
+      "name": "public.loyality",
+      "values": [
+        "L"
+      ]
+    },
+    {
+      "name": "public.order_type",
+      "values": [
+        "Express",
+        "Free of Charge",
+        "Internal",
+        "Revision",
+        "Standard"
+      ]
+    },
+    {
+      "name": "public.pm_type",
+      "values": [
+        "dedicated",
+        "general"
+      ]
+    },
+    {
+      "name": "public.potential",
+      "values": [
+        "P"
+      ]
+    },
+    {
+      "name": "public.primary_company_type",
+      "values": [
+        "Bank",
+        "Construction / Project Developer",
+        "Other",
+        "Real Estate Broker",
+        "Unknown"
+      ]
+    },
+    {
+      "name": "public.product_type",
+      "values": [
+        "Revision",
+        "Standard",
+        "Variation"
+      ]
+    },
+    {
+      "name": "public.project_construction_type",
+      "values": [
+        "Existing",
+        "New"
+      ]
+    },
+    {
+      "name": "public.project_manager",
+      "values": [
+        "Ani",
+        "Nesrin",
+        "Sonia",
+        "Sonia \u0026 CH",
+        "Sonia und Vivien",
+        "Viktoria",
+        "Viktoria \u0026 Sonia",
+        "Viktoria und Vivien",
+        "Vivien"
+      ]
+    },
+    {
+      "name": "public.project_property_type",
+      "values": [
+        "Commercial",
+        "Residential"
+      ]
+    },
+    {
+      "name": "public.project_status_values",
+      "values": [
+        "Abgeschlossen",
+        "Gratis",
+        "Gutschein",
+        "Offen",
+        "Projekt vor 2023",
+        "Rechnung bezahlt",
+        "Rechnung versandt",
+        "Storniert",
+        "Teil fehlt - Rechnung versandt",
+        "offen - Rechnung versandt"
+      ]
+    },
+    {
+      "name": "public.project_type",
+      "values": [
+        "Digital Makler",
+        "Flat rate",
+        "Standard"
+      ]
+    },
+    {
+      "name": "public.project_type_values",
+      "values": [
+        "Digital Makler",
+        "Flat rate",
+        "Standard"
+      ]
+    },
+    {
+      "name": "public.property_type_values",
+      "values": [
+        "Commercial",
+        "Residential"
+      ]
+    },
+    {
+      "name": "public.revenue",
+      "values": [
+        "U"
+      ]
+    },
+    {
+      "name": "public.sale_type",
+      "values": [
+        "PM Upsell",
+        "Standard"
+      ]
+    },
+    {
+      "name": "public.sales_person",
+      "values": [
+        "CH",
+        "EP",
+        "LB"
+      ]
+    },
+    {
+      "name": "public.source",
+      "values": [
+        "DTAD Leads",
+        "Elevisto Sales",
+        "Email Outreach",
+        "FB Ads",
+        "LBS",
+        "Linkedin",
+        "Manual Cold Email",
+        "Other",
+        "Outbound Call",
+        "Outbound Email",
+        "Partner Project",
+        "Personal Acquaintance",
+        "Post Outreach",
+        "Recommendation",
+        "Trade Fair Meeting",
+        "Trade Fair Outreach",
+        "Unknown",
+        "Website"
+      ]
+    },
+    {
+      "name": "public.stability",
+      "values": [
+        "S"
+      ]
+    },
+    {
+      "name": "public.supplier_type",
+      "values": [
+        "3D Sakura",
+        "Boris",
+        "Khoa",
+        "Nhat",
+        "Studio98"
+      ]
+    },
+    {
+      "name": "public.user_role",
+      "values": [
+        "admin",
+        "owner",
+        "pm"
+      ]
+    },
+    {
+      "name": "public.yes_no_values",
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "name": "realtime.action",
+      "values": [
+        "DELETE",
+        "ERROR",
+        "INSERT",
+        "TRUNCATE",
+        "UPDATE"
+      ]
+    },
+    {
+      "name": "realtime.equality_op",
+      "values": [
+        "eq",
+        "gt",
+        "gte",
+        "in",
+        "lt",
+        "lte",
+        "neq"
+      ]
+    },
+    {
+      "name": "storage.buckettype",
+      "values": [
+        "ANALYTICS",
+        "STANDARD",
+        "VECTOR"
+      ]
+    }
+  ],
+  "driver": {
+    "name": "postgres",
+    "database_version": "PostgreSQL 15.8 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 13.2.0, 64-bit",
+    "meta": {
+      "current_schema": "public",
+      "search_paths": [
+        "\"\\$user\"",
+        "public",
+        "extensions"
+      ],
+      "dict": {
+        "Functions": "Stored procedures and functions"
+      }
+    }
+  }
+}

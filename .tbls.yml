@@ -1,0 +1,12 @@
+dsn: postgresql://postgres.butloczcoaudnwwkdkib:nI76B%2F0yOa67W6%2B9VH%2FMV5BfnvwmK0D9@aws-0-eu-central-1.pooler.supabase.com:5432/postgres?sslmode=require
+docPath: docs/schema
+
+include:
+  - public.*
+
+exclude:
+  - auth.*
+  - storage.*
+  - realtime.*
+  - extensions.*
+  - pg_*
